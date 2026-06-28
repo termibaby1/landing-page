@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@500;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Manrope", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #f8fbff;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(56, 189, 248, 0.18), transparent 30%),
+    radial-gradient(circle at 84% 18%, rgba(139, 92, 246, 0.14), transparent 32%),
+    linear-gradient(160deg, #07111f 0%, #091a2d 34%, #060b15 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  --panel-shadow: 0 24px 80px rgba(3, 8, 20, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+textarea,
+input {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(125, 211, 252, 0.24);
+  color: #f8fbff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: rgba(148, 163, 184, 0.28);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .font-display {
+    font-family: "Syne", sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  .glass-panel {
+    border: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    box-shadow: var(--panel-shadow);
+    backdrop-filter: blur(22px);
+  }
+
+  .aurora-bg {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.16), transparent 22%),
+      radial-gradient(circle at 80% 12%, rgba(168, 85, 247, 0.12), transparent 28%),
+      radial-gradient(circle at 78% 70%, rgba(251, 191, 36, 0.08), transparent 22%);
+    filter: blur(22px);
+  }
+
+  .note-board {
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      radial-gradient(circle at top, rgba(125, 211, 252, 0.08), transparent 30%),
+      rgba(2, 6, 23, 0.5);
+    background-size: 24px 24px, 24px 24px, auto, auto;
+  }
+}
